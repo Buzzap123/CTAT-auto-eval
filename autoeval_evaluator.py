@@ -81,9 +81,14 @@ for file in all_response_files:
             if len(row) > 0 and row[0].startswith('Path '):
                 generated_paths.append(row)
 
-        if template_paths != generated_paths:
+        expected_paths = [
+            [row[0]] + [row[1]] * 10
+            for row in template_paths
+        ]
+
+        if generated_paths != expected_paths:
             path_result = 'Fail'
-        elif len(template_paths) == 0:
+        elif not expected_paths:
             path_result = 'N/A'
         else:
             path_result = 'Pass'
@@ -113,7 +118,7 @@ for file in all_response_files:
             column_count_correct = False 
 
         for row in generated_rows:
-            if len(row) != 2:
+            if len(row) != 11:
                 column_count_correct =False 
                 break
 
